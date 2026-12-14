@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://d0107oyl56rto"]
+
+[ext_resource type="Script" uid="uid://bbqxuhmf08a2v" path="res://titlescreen.gd" id="1_cjnew"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_as54s"]
+
+[node name="TitleScreen" type="Control" unique_id=45372841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cjnew")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1461841671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_as54s")
+
+[node name="StartButton" type="Button" parent="." unique_id=1777649023]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.5
+offset_top = -164.0
+offset_right = 80.5
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "START"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1329190308]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.5
+offset_top = -84.0
+offset_right = 80.5
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "QUIT"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_start_button_pressed"]

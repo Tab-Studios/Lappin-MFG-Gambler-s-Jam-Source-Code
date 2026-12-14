@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bo3n2q3sn3dxr"]
+
+[ext_resource type="Script" uid="uid://cm4q66f7gssis" path="res://dialogue_manager.gd" id="1_ucols"]
+[ext_resource type="Texture2D" uid="uid://bwem64gxsrael" path="res://dialoguesprites/zaggyhappy.svg" id="2_mdumd"]
+[ext_resource type="Texture2D" uid="uid://crey1yvuf504s" path="res://dialoguesprites/ziggyhappy.svg" id="3_1tipv"]
+[ext_resource type="Texture2D" uid="uid://dof66ol4awqtk" path="res://dialoguesprites/zaggyblank.svg" id="3_vxldb"]
+[ext_resource type="AudioStream" uid="uid://g8hw0rsv4k3u" path="res://newentersfx.wav" id="5_jd132"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ucols"]
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_ucueb"]
+font_size = 32
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_mdumd"]
+frames = 2
+pause = true
+one_shot = true
+speed_scale = 0.0
+frame_0/texture = ExtResource("2_mdumd")
+frame_1/texture = ExtResource("3_vxldb")
+frame_1/duration = 1.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_1tipv"]
+pause = true
+one_shot = true
+speed_scale = 0.0
+frame_0/texture = ExtResource("3_1tipv")
+
+[node name="DialogueBox" type="Control" unique_id=301042551]
+process_mode = 3
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_ucols")
+
+[node name="ColorRect" type="Panel" parent="." unique_id=759250199]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ucols")
+
+[node name="DialogueText" type="Label" parent="ColorRect" unique_id=1965016758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+text = "LORUM IPSUM DOCET!!!!"
+label_settings = SubResource("LabelSettings_ucueb")
+autowrap_mode = 3
+
+[node name="Zaggy" type="TextureRect" parent="." unique_id=1200080557]
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 449.00003
+offset_top = -498.0
+offset_right = 829.0
+offset_bottom = 834.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.66, 0.66)
+texture = SubResource("AnimatedTexture_mdumd")
+stretch_mode = 4
+
+[node name="Ziggy" type="TextureRect" parent="." unique_id=707940388]
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.9999
+offset_top = -498.00006
+offset_right = 69.00012
+offset_bottom = 834.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.66, 0.66)
+texture = SubResource("AnimatedTexture_1tipv")
+stretch_mode = 4
+flip_h = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1105805911]
+stream = ExtResource("5_jd132")

@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://br6avbvnoyv6o"]
+
+[sub_resource type="Gradient" id="Gradient_hena6"]
+colors = PackedColorArray(0.576, 0.72, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bsimp"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8vmlu"]
+noise = SubResource("FastNoiseLite_bsimp")
+color_ramp = SubResource("Gradient_hena6")
+seamless = true
+
+[resource]
+albedo_color = Color(0.5, 1, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_8vmlu")
+uv1_scale = Vector3(0.01, 0.01, 0.01)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 30.459465
+uv1_world_triplanar = true

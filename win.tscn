@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dtpljou22uxpy"]
+
+[ext_resource type="Script" uid="uid://gr16plh1vh1r" path="res://win.gd" id="1_hgi8f"]
+[ext_resource type="Script" uid="uid://djn8vbobmgvlq" path="res://wintime.gd" id="1_wao2c"]
+
+[sub_resource type="Gradient" id="Gradient_dw3x0"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2b1q4"]
+gradient = SubResource("Gradient_dw3x0")
+
+[node name="Control" type="Control" unique_id=1198586383]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hgi8f")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=864364309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_2b1q4")
+
+[node name="Label" type="Label" parent="." unique_id=962995811]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -21.5
+offset_right = 20.5
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "99.99
+"
+script = ExtResource("1_wao2c")
+
+[node name="Label2" type="Label" parent="." unique_id=1119472833]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -204.5
+offset_right = 130.5
+offset_bottom = -131.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "You won! Press shift to restart."
